@@ -106,6 +106,34 @@ hallucinate(n)✨"""
     assert run(source) == "105\n1\n"
 
 
+def test_loadbearing_is_immutable_and_slop_stays_mutable():
+    source = """loadbearing LIMIT = 100✨
+slop score = 10✨
+score = score + 1✨
+hallucinate(LIMIT)✨
+hallucinate(score)✨"""
+    assert run(source) == "100\n11\n"
+
+
+def test_loadbearing_shadows_outer_binding_in_inner_block():
+    source = """loadbearing LIMIT = 100✨
+{
+    loadbearing LIMIT = 5✨
+    hallucinate(LIMIT)✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "5\n100\n"
+
+
+def test_loadbearing_assignment_in_unexecuted_branch_does_not_error():
+    source = """loadbearing LIMIT = 100✨
+vibe ❌ {
+    LIMIT = 200✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "100\n"
+
+
 def test_ship_unwinds_nested_blocks_and_loops():
     source = """clanker find() {
     slop i = 0✨
