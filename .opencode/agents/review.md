@@ -1,6 +1,7 @@
 ---
 description: Reviews code for bugs, edge cases, tradeoffs, quality, performance, and security without editing files
 mode: primary
+steps: 2
 permissions:
   - action: "*"
     resource: "*"
