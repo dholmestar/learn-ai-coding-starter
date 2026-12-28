@@ -175,6 +175,16 @@ hallucinate(hallucinate)✨"""
     assert run(source) == "0\n-42\nstr\n✅\n❌\nnil\n<clanker f>\n<clanker hallucinate>\n"
 
 
+def test_hallucinate_accepts_variable_arguments():
+    source = """clanker f() { }
+hallucinate()✨
+hallucinate(“hello”)✨
+hallucinate(“hello”, “slop”)✨
+hallucinate(1, ✅, ❌, f())✨
+hallucinate(f, hallucinate)✨"""
+    assert run(source) == ("\nhello\nhello slop\n1 ✅ ❌ nil\n<clanker f> <clanker hallucinate>\n")
+
+
 def test_variation_selector_after_emoji_is_accepted():
     assert run("hallucinate(✅️)✨️\nhallucinate(❌️)✨️") == "✅\n❌\n"
 
