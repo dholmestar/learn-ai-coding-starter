@@ -19,6 +19,12 @@ uv run ruff check
 uv run ty check
 ```
 
+Run the comparison precedence tests with:
+
+```bash
+uv run pytest tests/test_comparisons.py
+```
+
 ## Regression Tests
 
 Add a focused regression test whenever fixing a bug, changing edge-case behavior, or implementing a feature that could silently regress. Put small language/runtime cases in the relevant `tests/test_*.py` file, assert exact stdout/stderr/exit codes where applicable, and run the full validation suite afterward.

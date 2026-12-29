@@ -60,6 +60,19 @@ def test_logical_operands_must_be_booleans():
     )
 
 
+def test_unary_not_flips_booleans():
+    assert run("hallucinate(!✅, !❌, !!✅, !!❌)✨") == "❌ ✅ ✅ ❌\n"
+
+
+def test_unary_not_requires_boolean():
+    assert fails("hallucinate(!1)✨") == (
+        "SlopLang runtime error at line 1: operand of unary '!' must be a boolean, got number"
+    )
+    assert fails("hallucinate(!“yes”)✨") == (
+        "SlopLang runtime error at line 1: operand of unary '!' must be a boolean, got string"
+    )
+
+
 def test_assignment_walks_up_the_scope_chain():
     source = """slop x = 1✨
 {
