@@ -1,0 +1,12 @@
+from sloperator.runner import run_source
+
+
+def test_call_as_argument_to_another_call():
+    source = """clanker double(n) {
+    ship n * 2✨
+}
+hallucinate(double(double(3)))✨"""
+    result = run_source(source)
+    assert result.exit_code == 0
+    assert result.stdout == "12\n"
+    assert result.stderr == ""
