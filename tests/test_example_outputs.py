@@ -9,3 +9,9 @@ def test_equality_example_output():
     source = (EXAMPLES / "equality.slop").read_text(encoding="utf-8")
     result = run_source(source)
     assert (result.stdout, result.stderr, result.exit_code) == ("✅\n❌\n❌\n", "", 0)
+
+
+def test_short_circuit_example_output():
+    source = (EXAMPLES / "short-circuit.slop").read_text(encoding="utf-8")
+    result = run_source(source)
+    assert (result.stdout, result.stderr, result.exit_code) == ("❌\n✅\n", "", 0)
