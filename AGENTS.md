@@ -10,7 +10,7 @@
 
 ## Validation
 
-Run all four from the project root:
+After any code changes, run `uv run ruff format` to format the files. Then run all four checks from the project root:
 
 ```bash
 uv run pytest

@@ -1,0 +1,4 @@
+— Equality never coerces between types.
+hallucinate(1 == 1)✨
+hallucinate(1 == “1”)✨
+hallucinate(✅ == 1)✨
