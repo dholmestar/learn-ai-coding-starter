@@ -51,6 +51,25 @@ def test_loadbearing_is_a_keyword():
     assert tokenize("loadbearing")[0].type is TokenType.LOADBEARING
 
 
+def test_identifiers_allow_digits_after_the_first_character():
+    tokens = tokenize("score2 variable_1 A1")
+    assert [(token.type, token.lexeme) for token in tokens] == [
+        (TokenType.IDENTIFIER, "score2"),
+        (TokenType.IDENTIFIER, "variable_1"),
+        (TokenType.IDENTIFIER, "A1"),
+        (TokenType.EOF, ""),
+    ]
+
+
+def test_identifiers_cannot_start_with_a_digit():
+    tokens = tokenize("1abc")
+    assert [(token.type, token.lexeme) for token in tokens] == [
+        (TokenType.NUMBER, "1"),
+        (TokenType.IDENTIFIER, "abc"),
+        (TokenType.EOF, ""),
+    ]
+
+
 def test_string_may_contain_em_dash_and_opening_quote():
     assert tokenize("“x — “y”")[0].literal == "x — “y"
 
